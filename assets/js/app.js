@@ -3,7 +3,7 @@ import { prefs, savePrefs, t, L, loadDict, isAr } from './core/i18n.js';
 import { db, save, find, signIn, signOut, reset } from './core/store.js';
 import { $, $$, afterRender, behaviours, toast, dialog, confirmBox, go, url, esc, busy } from './core/ui.js';
 import { addToCart, cartCount, toggleSaved, toggleCompare, refreshAuctions, wait } from './core/api.js';
-import { header, footer, dash, openNav, openSide, mine, MENU } from '../../components/shell.js';
+import { header, slimHeader, footer, dash, openNav, openSide, mine, MENU } from '../../components/shell.js';
 import { ic } from '../../components/icons.js';
 import { carName } from '../../components/cards.js';
 import { photo } from '../../components/media.js';
@@ -26,7 +26,7 @@ function makeCtx(main) {
 }
 function draw() {
   const y = scrollY, app = $('#app'); ctx?.stop();
-  if (role) app.innerHTML = dash(role, sub); else app.innerHTML = header(sub, def.over) + '<main id="main" tabindex="-1"></main>' + (def.bare ? '' : footer());
+  if (role) app.innerHTML = dash(role, sub); else app.innerHTML = (def.bare ? slimHeader() : header(sub, def.over)) + '<main id="main" tabindex="-1"></main>' + (def.bare ? '' : footer());
   ctx = makeCtx($('#main')); ctx.main.className += ' pg-' + sub; ctx.main.innerHTML = def.render(ctx); def.mount?.(ctx); afterRender(app); head(); compareBar();
   document.title = `${def.title(ctx)} | One Point`; scrollTo(0, y);
 }
