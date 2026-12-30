@@ -1,0 +1,13 @@
+/* Swipeable gallery: native scroll-snap, thumbnails, arrows, counter and full-screen view. */
+import { ic } from './icons.js';
+import { t } from '../assets/js/core/i18n.js';
+import { $, $$, esc, dialog, calm, afterRender } from '../assets/js/core/ui.js';
+export const gallery = (slides, name) => `<div class="gal" data-gal data-name="${esc(name)}"><div class="gal-main"><div class="gal-track" tabindex="0" role="group" aria-label="${esc(t('Photos of {x}', { x: name }))}">${slides.map(s => `<div class="slide">${s}</div>`).join('')}</div>${slides.length > 1 ? `<button type="button" class="icon-btn gal-a prev" data-g="-1" aria-label="${t('Previous photo')}">${ic('chevron-left', 'flip')}</button><button type="button" class="icon-btn gal-a next" data-g="1" aria-label="${t('Next photo')}">${ic('chevron-right', 'flip')}</button>` : ''}<button type="button" class="icon-btn gal-z" data-zoom aria-label="${t('Open full screen')}">${ic('maximize-2')}</button><span class="gal-n num" aria-live="polite">1 / ${slides.length}</span></div>${slides.length > 1 ? `<div class="gal-th">${slides.map((s, i) => `<button type="button" data-t="${i}" aria-label="${t('Photo {n}', { n: i + 1 })}" ${i ? '' : 'aria-current="true"'}>${s.replace(/sizes="[^"]*"/, 'sizes="120px"').replace('fetchpriority="high"', 'loading="lazy"')}</button>`).join('')}</div>` : ''}</div>`;
+export function mountGallery(ctx, root = ctx.$('[data-gal]')) {
+  const tr = $('.gal-track', root), s = $$('.slide', tr); let at = 0;
+  const to = i => { at = Math.max(0, Math.min(s.length - 1, i)); tr.scrollTo({ left: s[at].offsetLeft - s[0].offsetLeft, behavior: calm() ? 'auto' : 'smooth' }); mark(); };
+  const mark = () => { $('.gal-n', root).textContent = `${at + 1} / ${s.length}`; $$('[data-t]', root).forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); $$('.gal-a', root).forEach(b => { b.disabled = +b.dataset.g < 0 ? at === 0 : at === s.length - 1; }); };
+  tr.addEventListener('scrollend', () => { at = Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth); mark(); });
+  root.addEventListener('click', e => { const g = e.target.closest('[data-g]'), h = e.target.closest('[data-t]'); if (g) to(at + +g.dataset.g); if (h) to(+h.dataset.t); if (e.target.closest('[data-zoom]')) dialog({ title: root.dataset.name, width: 1200, body: `<div class="zoomed">${s[at].innerHTML.replace(/sizes="[^"]*"/, 'sizes="100vw"')}</div>`, onMount: el => afterRender(el) }); });
+  tr.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); to(at + (document.dir === 'rtl' ? -d : d)); } }); mark();
+}

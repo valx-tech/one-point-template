@@ -1,0 +1,59 @@
+/* One Point design tokens. Change colours, fonts, radii and shadows here only. */
+:root {
+  color-scheme: light;
+  /* Brand */
+  --emerald-50: #e8f5f0; --emerald-100: #cfeae0; --emerald-500: #0f9a72; --emerald-600: #0c7f5f; --emerald-700: #0a664d; --emerald-800: #084f3d;
+  --navy-950: #070e18; --navy-900: #0b1626; --navy-850: #101d30; --navy-800: #16263c; --navy-700: #21354f; --navy-500: #4b6180; --navy-300: #a5b4c8; --navy-200: #c9d3e0;
+  --gold-300: #f0cd82; --gold-400: #e2b04e; --gold-500: #c8922a; --gold-700: #83590b; --gold-50: #fbf3e0;
+  --rose-500: #d5304f; --rose-600: #b81f3d; --rose-50: #fdecef;
+  --blue-600: #2b59c3; --blue-50: #e9effc;
+  --amber-700: #8a5300; --amber-50: #fdf1dc;
+
+  /* Surfaces and text */
+  --bg: #f4f6f7; --surface: #ffffff; --surface-2: #eef1f3; --surface-3: #e3e8eb; --raised: #ffffff;
+  --text: #0f1b2b; --text-2: #46566a; --text-3: #5d6c7f; --line: #dde3e8; --line-2: #c3ccd5; --field-line: #8593a3;
+  --primary: var(--emerald-600); --primary-hover: var(--emerald-700); --on-primary: #ffffff; --primary-soft: var(--emerald-50); --link: var(--emerald-700);
+  --gold: var(--gold-500); --gold-text: var(--gold-700); --gold-soft: var(--gold-50); --on-gold: #1c1402;
+  --danger: var(--rose-600); --danger-soft: var(--rose-50); --on-danger: #ffffff;
+  --ok-text: #0a664d; --ok-soft: #e1f3ec; --info-text: #2450b2; --info-soft: var(--blue-50); --warn-text: var(--amber-700); --warn-soft: var(--amber-50); --mute-text: #46566a; --mute-soft: #e8ecef;
+  --chart-1: #0c7f5f; --chart-2: #3d6bd6; --chart-grid: #e4e9ed;
+  --overlay: rgb(7 14 24 / .56); --focus: #0c7f5f;
+
+  /* Type */
+  --font-head: "Sora", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "Manrope", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --t-xs: .8125rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem; --t-xl: 1.375rem;
+  --t-2xl: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+  --t-3xl: clamp(1.7rem, 1.2rem + 2.1vw, 2.75rem);
+  --t-hero: clamp(2rem, 1.15rem + 3.7vw, 4rem);
+  --track: -.022em; --lh-head: 1.14;
+
+  /* Shape */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 28px; --r-full: 999px;
+  --sh-1: 0 1px 2px rgb(15 27 43 / .05), 0 1px 1px rgb(15 27 43 / .04);
+  --sh-2: 0 2px 4px rgb(15 27 43 / .04), 0 10px 24px -8px rgb(15 27 43 / .12);
+  --sh-3: 0 4px 8px rgb(15 27 43 / .04), 0 28px 56px -18px rgb(15 27 43 / .26);
+
+  /* Space and motion */
+  --gutter: clamp(14px, 4vw, 40px); --section: clamp(56px, 8vw, 112px); --wrap: 1280px; --header: 72px;
+  --ease: cubic-bezier(.22, .8, .24, 1); --fast: 180ms; --mid: 320ms; --slow: 480ms;
+}
+:root[lang="ar"] {
+  --font-head: "IBM Plex Sans Arabic", "Sora", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+  --track: 0; --lh-head: 1.32;
+  --t-hero: clamp(1.95rem, 1.1rem + 3.4vw, 3.7rem);
+}
+/* .ink = a dark band inside any theme */
+:root[data-theme="dark"], .ink {
+  color-scheme: dark;
+  --bg: #0a121e; --surface: #101b2a; --surface-2: #172437; --surface-3: #203047; --raised: #17253a;
+  --text: #edf2f7; --text-2: #b4c1d0; --text-3: #94a4b7; --line: #22324a; --line-2: #33465f; --field-line: #667b95;
+  --primary: #2fb98d; --primary-hover: #4acba1; --on-primary: #04140e; --primary-soft: #10322c; --link: #52cfa6;
+  --gold: #dba643; --gold-text: #eec573; --gold-soft: #32291a;
+  --danger: #f0788c; --danger-soft: #3a1a26; --on-danger: #20060c;
+  --ok-text: #62d5ae; --ok-soft: #10322c; --info-text: #9dbaf8; --info-soft: #192b52; --warn-text: #f1c06b; --warn-soft: #362813; --mute-text: #b4c1d0; --mute-soft: #1f2e43;
+  --chart-1: #23a57e; --chart-2: #5b86e8; --chart-grid: #21314a;
+  --overlay: rgb(2 6 12 / .7); --focus: #52cfa6;
+  --sh-1: 0 1px 2px rgb(0 0 0 / .3); --sh-2: 0 10px 28px -8px rgb(0 0 0 / .55); --sh-3: 0 30px 60px -18px rgb(0 0 0 / .75);
+}
