@@ -12,7 +12,15 @@ You need internet access for the photos (Unsplash, Pexels) and fonts (Google Fon
 
 ## Demo accounts
 
-Open **Sign in** and choose Buyer, Supplier or One Point team. Opening a dashboard page also signs you in as that role. The three roles share one set of data: pay for an order as the buyer, confirm it as admin, ship it as the supplier. Every code is `123456`. **Reset demo data** is in the account menu.
+Sign in with one of these emails. The email decides which dashboard opens. The password is not checked, but it needs 8 characters with one number, such as `demo1234`.
+
+| Role | Email |
+|---|---|
+| Buyer | `buyer@example.com` |
+| Supplier | `supplier@example.com` |
+| Admin | `admin@example.com` |
+
+Opening a dashboard page directly also signs you in as that role. The three roles share one set of data: pay for an order as the buyer, confirm it as admin, ship it as the supplier. If you turn on two-step sign-in under Security, the code is `123456`. **Reset demo data** is in the account menu.
 
 ## Folders
 

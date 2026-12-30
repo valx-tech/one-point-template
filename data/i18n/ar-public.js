@@ -196,7 +196,6 @@ export default {
   "Open the conversation": "افتح المحادثة",
   "Open the order and choose Report a problem. Our team reads both sides and decides on a refund or another solution.": "افتح الطلب واختر الإبلاغ عن مشكلة. يقرأ فريقنا كلام الطرفين ويقرر رد المبلغ أو حلاً آخر.",
   "Open the reset page": "افتح صفحة إعادة التعيين",
-  "Or open a demo account": "أو افتح حساباً تجريبياً",
   "Order or bid": "اطلب أو زايد",
   "Order parts, buy cars and bid in auctions.": "اطلب القطع واشترِ السيارات وزايد في المزادات.",
   "Order placed. Now send the transfer.": "تم إنشاء الطلب. أرسل التحويل الآن.",
@@ -361,4 +360,6 @@ export default {
   "Your winning bid plus the auction fee. Both are shown before you continue to checkout.": "مزايدتك الفائزة إضافة إلى رسوم المزاد. يظهر الاثنان قبل إتمام الشراء.",
   "hp": "حصان",
   "this": "هذا العنصر",
+  "No account uses this email. Check it, or create an account.": "لا يوجد حساب بهذا البريد. تحقق منه أو أنشئ حساباً.",
+  "This account is suspended. Contact our team.": "هذا الحساب موقوف. تواصل مع فريقنا.",
 };

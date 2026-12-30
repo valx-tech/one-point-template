@@ -1,5 +1,5 @@
 /* ALL sample data. Names, prices and people are invented. Replace this file to change what the template shows. */
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 const H = 36e5, D = 24 * H, b = (en, ar) => ({ en, ar });
 
 export const makes = [
@@ -120,7 +120,7 @@ export function seed(now) {
   const U = (id, role, en, ar, city, days, x = {}) => ({ id, role, name: b(en, ar), email: `${id.replace('u-', '')}@example.com`, phone: '05X XXX XXXX', city, joined: now - days * D, status: 'active', bidding: true, last: now - (days % 9) * 5 * H, ...x });
   const users = [
     U('u-buyer', 'buyer', 'Demo Buyer', 'مشترٍ تجريبي', cities[0], 210), U('u-b2', 'buyer', 'Sample Garage', 'ورشة نموذجية', cities[1], 180), U('u-b3', 'buyer', 'Buyer Three', 'المشتري الثالث', cities[2], 95), U('u-b4', 'buyer', 'Buyer Four', 'المشتري الرابع', cities[5], 61, { bidding: false }), U('u-b5', 'buyer', 'Buyer Five', 'المشتري الخامس', cities[6], 12), U('u-b6', 'buyer', 'Buyer Six', 'المشتري السادس', cities[3], 40, { status: 'suspended', reason: b('Repeated bids without payment.', 'مزايدات متكررة دون دفع.') }),
-    U('u-sup1', 'supplier', 'Lingfeng Auto Parts', 'لينغفنغ لقطع الغيار', cnCities[0], 240, { sup: 'sup1', verified: true }), U('u-sup2', 'supplier', 'Baiyun Motor Supply', 'بايون لتوريد السيارات', cnCities[2], 230, { sup: 'sup2', verified: true }), U('u-sup3', 'supplier', 'Haichuan Vehicles', 'هايتشوان للمركبات', cnCities[1], 200, { sup: 'sup3', verified: true }), U('u-sup4', 'supplier', 'Yuexing Components', 'يويشينغ للمكونات', cnCities[3], 90, { sup: 'sup4', verified: false, docs: ['business-licence.pdf', 'export-permit.pdf'] }), U('u-sup5', 'supplier', 'Jianghe Spares', 'جيانغه لقطع الغيار', cnCities[4], 3, { verified: false, docs: ['business-licence.pdf'] }), U('u-sup6', 'supplier', 'Qiming Lighting', 'تشيمينغ للإضاءة', cnCities[0], 1, { verified: false, docs: ['business-licence.pdf', 'tax-registration.pdf'] }),
+    U('u-sup1', 'supplier', 'Lingfeng Auto Parts', 'لينغفنغ لقطع الغيار', cnCities[0], 240, { sup: 'sup1', verified: true, email: 'supplier@example.com' }), U('u-sup2', 'supplier', 'Baiyun Motor Supply', 'بايون لتوريد السيارات', cnCities[2], 230, { sup: 'sup2', verified: true }), U('u-sup3', 'supplier', 'Haichuan Vehicles', 'هايتشوان للمركبات', cnCities[1], 200, { sup: 'sup3', verified: true }), U('u-sup4', 'supplier', 'Yuexing Components', 'يويشينغ للمكونات', cnCities[3], 90, { sup: 'sup4', verified: false, docs: ['business-licence.pdf', 'export-permit.pdf'] }), U('u-sup5', 'supplier', 'Jianghe Spares', 'جيانغه لقطع الغيار', cnCities[4], 3, { verified: false, docs: ['business-licence.pdf'] }), U('u-sup6', 'supplier', 'Qiming Lighting', 'تشيمينغ للإضاءة', cnCities[0], 1, { verified: false, docs: ['business-licence.pdf', 'tax-registration.pdf'] }),
     U('u-admin', 'admin', 'One Point Admin', 'مشرف ون بوينت', cities[0], 400),
   ];
   const T = (id, buyer, sup, about, msgs, unread = {}) => ({ id, buyer, sup, about, msgs: msgs.map(([from, text, h]) => ({ from, text, at: now - h * H })), unread });
@@ -158,7 +158,7 @@ export function seed(now) {
     ],
     activity: [['Transfer confirmed', 'تأكيد تحويل', 'OP-10471', 58], ['Listing approved', 'الموافقة على إعلان', '11720-5RB0A', 80], ['Account suspended', 'إيقاف حساب', 'Buyer Six', 110], ['Auction created', 'إنشاء مزاد', 'Nissan Patrol 2022', 140], ['Refund sent', 'إرسال مبلغ مسترد', 'OP-10409', 720]].map(([en, ar, d, h], i) => ({ id: 'ac' + i, at: now - h * H, who: b('One Point Admin', 'مشرف ون بوينت'), action: b(en, ar), detail: d })),
     ai: { on: true, budget: 1500, key: '', features: { photo: { on: true, model: 'fast' }, search: { on: true, model: 'fast' }, arabic: { on: true, model: 'balanced' }, content: { on: false, model: 'balanced' } } },
-    security: { twoStep: true, devices: [{ id: 'dv1', name: b('This device', 'هذا الجهاز'), place: b('Riyadh', 'الرياض'), icon: 'monitor', at: now, here: true }, { id: 'dv2', name: b('iPhone, Safari', 'آيفون، سفاري'), place: b('Riyadh', 'الرياض'), icon: 'smartphone', at: now - 2 * D }, { id: 'dv3', name: b('Windows, Edge', 'ويندوز، إيدج'), place: b('Jeddah', 'جدة'), icon: 'monitor', at: now - 19 * D }] },
+    security: { twoStep: false, devices: [{ id: 'dv1', name: b('This device', 'هذا الجهاز'), place: b('Riyadh', 'الرياض'), icon: 'monitor', at: now, here: true }, { id: 'dv2', name: b('iPhone, Safari', 'آيفون، سفاري'), place: b('Riyadh', 'الرياض'), icon: 'smartphone', at: now - 2 * D }, { id: 'dv3', name: b('Windows, Edge', 'ويندوز، إيدج'), place: b('Jeddah', 'جدة'), icon: 'monitor', at: now - 19 * D }] },
   };
 }
 /* Fixed series for charts. Keyed by period. */
